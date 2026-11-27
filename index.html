@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single Page Application</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js para los gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-white text-gray-800 p-6 max-w-3xl mx-auto space-y-8">
+
+    <!-- Totales -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-b pb-6 text-center md:text-left">
+        <div>
+            <h3 class="text-xs uppercase tracking-wide text-gray-500 font-medium">Ingresos totales</h3>
+            <p id="ingresos-totales" class="text-xl font-bold text-emerald-600 mt-1">$0</p>
+        </div>
+
+        <div>
+            <h3 class="text-xs uppercase tracking-wide text-gray-500 font-medium">Gastos totales</h3>
+            <p id="gastos-totales" class="text-xl font-bold text-rose-600 mt-1">$0</p>
+        </div>
+
+        <div>
+            <h3 class="text-xs uppercase tracking-wide text-gray-500 font-medium">Balance neto</h3>
+            <p id="balance-neto" class="text-xl font-bold text-gray-900 mt-1">$0</p>
+        </div>
+    </div>
+
+    <!-- Formulario con campo de fecha -->
+    <form id="formulario" class="flex flex-wrap items-end gap-3 border-b pb-6">
+        <div class="flex flex-col flex-1 min-w-[140px]">
+            <label for="descripcion" class="text-xs text-gray-600 mb-1">Descripción</label>
+            <input class="border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:border-gray-500" type="text" id="descripcion" placeholder="Ej: Compra PC" required>
+        </div>
+
+        <div class="flex flex-col w-28">
+            <label for="monto" class="text-xs text-gray-600 mb-1">Monto</label>
+            <input class="border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:border-gray-500" type="number" id="monto" placeholder="Ej: 1000" min="0.01" step="0.01" required>
+        </div>
+
+        <div class="flex flex-col w-32">
+            <label for="fecha" class="text-xs text-gray-600 mb-1">Fecha</label>
+            <input class="border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:border-gray-500 bg-white" type="date" id="fecha" required>
+        </div>
+
+        <div class="flex flex-col w-28">
+            <label for="tipo" class="text-xs text-gray-600 mb-1">Tipo</label>
+            <select class="border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:border-gray-500 bg-white" id="tipo">
+                <option value="ingreso">Ingreso</option>
+                <option value="gasto">Gasto</option>
+            </select>
+        </div>
+
+        <div class="flex flex-col w-32">
+            <label for="categoria" class="text-xs text-gray-600 mb-1">Categoría</label>
+            <select class="border border-gray-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:border-gray-500 bg-white" id="categoria">
+                <option value="sueldo">Sueldo</option>
+                <option value="comida">Comida</option>
+                <option value="transporte">transporte</option>
+                <option value="otros">otros</option>
+            </select>
+        </div>
+
+        <button type="submit" class="bg-gray-800 hover:bg-gray-900 text-white rounded px-4 py-1.5 text-sm transition-colors">Agregar</button>
+    </form>
+
+    <!-- Tabla Historial (Con columna Fecha añadida) -->
+    <div>
+        <h2 class="text-sm font-semibold text-gray-700 mb-3">Historial de Movimientos</h2>
+        <table class="w-full text-left text-sm">
+            <thead>
+                <tr class="border-b text-gray-400 font-normal">
+                    <th class="pb-2 font-normal">Fecha</th>
+                    <th class="pb-2 font-normal">Descripción</th>
+                    <th class="pb-2 font-normal">Categoría</th>
+                    <th class="pb-2 font-normal">Monto</th>
+                    <th class="pb-2 font-normal text-right">Acción</th>
+                </tr>
+            </thead>
+            <tbody id="historial"></tbody>
+        </table>
+    </div>
+
+    <!-- Sección de Gráficos (Reemplaza el resumen estático) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4 border-t">
+        <!-- Gráfico de Barras por Categoría -->
+        <div>
+            <h2 class="text-sm font-semibold text-gray-700 mb-3">Resumen por Categorías</h2>
+            <div class="bg-white p-4 border rounded-lg">
+                <canvas id="graficoCategorias"></canvas>
+            </div>
+        </div>
+
+        <!-- Gráfico de Líneas Temporal -->
+        <div>
+            <h2 class="text-sm font-semibold text-gray-700 mb-3">Evolución Temporal</h2>
+            <div class="bg-white p-4 border rounded-lg">
+                <canvas id="graficoTemporal"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="index.js"></script>
+</body>
+</html>
